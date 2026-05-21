@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PageSeo from '../components/PageSeo'
 
 const CONTACT_EMAIL = 'sacs7808@gmail.com'
 
@@ -25,6 +26,11 @@ const SKILL_MATRIX = [
 export default function ResumePage() {
   return (
     <>
+      <PageSeo
+        title="Resume | Sachin Portfolio"
+        description="Recruiter-focused resume page covering experience timeline, skill matrix, and full-stack SaaS delivery profile."
+        path="/resume"
+      />
       <section className="px-6 pb-14 pt-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-12">
           <p className="text-sm uppercase tracking-[0.2em] text-accent">Resume</p>

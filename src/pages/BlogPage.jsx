@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PageSeo from '../components/PageSeo'
 
 const FEATURED_POST = {
   title: 'Designing SaaS MVP APIs Without Overengineering',
@@ -35,6 +36,11 @@ const TOPICS = ['SaaS Architecture', 'Frontend Systems', 'REST API Design', 'Pro
 export default function BlogPage() {
   return (
     <>
+      <PageSeo
+        title="Blog | Sachin Portfolio"
+        description="Technical writing on SaaS architecture, frontend systems, API design, and practical product delivery workflows."
+        path="/blog"
+      />
       <section className="px-6 pb-14 pt-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-12">
           <p className="text-sm uppercase tracking-[0.2em] text-accent">Blog</p>

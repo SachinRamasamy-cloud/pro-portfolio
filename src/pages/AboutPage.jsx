@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import PageSeo from '../components/PageSeo'
 
 const EXPERIENCE = [
   {
@@ -78,6 +79,11 @@ export default function AboutPage() {
 
   return (
     <>
+      <PageSeo
+        title="About | Sachin Portfolio"
+        description="Learn about Sachin's experience, technical strengths, delivery principles, and SaaS-focused engineering approach."
+        path="/about"
+      />
       <section className="px-6 pb-14 pt-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-12">
           <p className="text-sm uppercase tracking-[0.2em] text-accent">About</p>

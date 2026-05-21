@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import Projects from '../Dashboard/Projects'
+import PageSeo from '../components/PageSeo'
 
 const PROJECT_FACTS = [
   { label: 'Projects Delivered', value: '10+' },
@@ -26,6 +27,11 @@ const WORK_APPROACH = [
 export default function ProjectsPage() {
   return (
     <>
+      <PageSeo
+        title="Projects | Sachin Portfolio"
+        description="Explore SaaS and web application projects with implementation scope, stack decisions, and delivery outcomes."
+        path="/projects"
+      />
       <section className="px-6 pb-12 pt-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-12">
           <p className="text-sm uppercase tracking-[0.2em] text-accent">Projects</p>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import PageSeo from '../components/PageSeo'
 
 const CONTACT_EMAIL = 'sacs7808@gmail.com'
 const CONTACT_PHONE = '9361453585'
@@ -69,6 +70,11 @@ export default function ContactPage() {
 
   return (
     <>
+      <PageSeo
+        title="Contact | Sachin Portfolio"
+        description="Contact Sachin for SaaS and web application development, project collaboration, and freelance engagement."
+        path="/contact"
+      />
       <section className="px-6 pb-14 pt-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-12">
           <p className="text-sm uppercase tracking-[0.2em] text-accent">Contact</p>

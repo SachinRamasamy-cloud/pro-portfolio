@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import PageSeo from '../components/PageSeo'
 
 const SERVICES = [
   {
@@ -43,6 +44,11 @@ const SERVICE_FAQ = [
 export default function ServicesPage() {
   return (
     <>
+      <PageSeo
+        title="Services | Sachin Portfolio"
+        description="Freelance services for SaaS MVP development, web app architecture, feature delivery, and post-launch support."
+        path="/services"
+      />
       <section className="bg-surface/40 px-6 pb-14 pt-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-12">
           <p className="text-sm uppercase tracking-[0.2em] text-accent">Services</p>
