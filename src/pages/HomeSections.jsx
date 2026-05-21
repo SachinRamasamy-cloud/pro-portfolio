@@ -67,7 +67,7 @@ const HOME_BLOG_POSTS = [
   },
 ]
 
-const CONTACT_EMAIL = 'sacs7808@gmail.com'
+const CONTACT_EMAIL = 'dev.sachinramasamy@gmail.com'
 const CONTACT_PHONE = '9361453585'
 
 function SectionHeading({ eyebrow, title, description }) {

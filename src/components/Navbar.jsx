@@ -51,7 +51,9 @@ export default function Navbar() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/60 bg-bg/85 backdrop-blur-md">
+    <header className={`sticky top-0 z-50 border-b border-border/60 bg-bg/85 backdrop-blur-md transition-shadow duration-300 ${
+      isScrolled ? 'shadow-xl shadow-black/10' : 'shadow-none'
+    }`}>
       <div className="h-[2px] w-full bg-transparent">
         <div
           ref={progressRef}
@@ -61,21 +63,28 @@ export default function Navbar() {
       </div>
 
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-8">
-        <NavLink to="/" className="flex items-center overflow-hidden" onClick={() => setOpen(false)}>
-          <img
-            src="/logo.png"
-            alt="Sachin Logo"
-            className={`h-10 w-10 flex-shrink-0 transition-all duration-500 ${
-              isScrolled ? 'opacity-100 mr-0' : 'opacity-0 w-0 mr-0'
-            }`}
-          />
-          <span
-            className={`font-display text-2xl text-text-primary transition-all duration-500 ${
-              isScrolled ? 'opacity-0 w-0 ml-0' : 'opacity-100 w-auto ml-0'
-            }`}
+        <NavLink
+          to="/"
+          className="relative flex min-w-[180px] items-center justify-start overflow-hidden"
+          onClick={() => setOpen(false)}
+        >
+          <Motion.span
+            initial={false}
+            animate={isScrolled ? { x: 30, opacity: 0, scale: 0.95 } : { x: 0, opacity: 1, scale: 1 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="font-display text-2xl text-text-primary"
           >
             Sachin
-          </span>
+          </Motion.span>
+
+          <Motion.img
+            src="/logo.png"
+            alt="Sachin Logo"
+            initial={false}
+            animate={isScrolled ? { x: 0, opacity: 1, scale: 1 } : { x: -40, opacity: 0, scale: 0.7 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="absolute left-0 h-10 w-10 rounded-full border border-border bg-white/80 shadow-lg"
+          />
         </NavLink>
 
         <div className="hidden md:flex items-center gap-2">

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PageSeo from '../components/PageSeo'
 
-const CONTACT_EMAIL = 'sacs7808@gmail.com'
+const CONTACT_EMAIL = 'dev.sachinramasamy@gmail.com'
 const CONTACT_PHONE = '9361453585'
 
 const RESPONSE_INFO = [
