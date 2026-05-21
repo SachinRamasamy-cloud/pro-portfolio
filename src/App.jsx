@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation, Navigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './Dashboard/Hero'
 import Projects from './Dashboard/Projects'
@@ -11,7 +11,7 @@ import ServicesPage from './pages/ServicesPage'
 import BlogPage from './pages/BlogPage'
 import ResumePage from './pages/ResumePage'
 import ContactPage from './pages/ContactPage'
-import NotFoundPage from './pages/NotFoundPage'
+import NotFound404 from './pages/404'
 import {
   HomeAboutSection,
   HomeBlogSection,
@@ -63,7 +63,8 @@ export default function App() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
+          <Route path="/404" element={<NotFound404 />} />
+          <Route path="*" element={<Navigate to="/404" replace />} />
         </Routes>
       </main>
       <Footer />
