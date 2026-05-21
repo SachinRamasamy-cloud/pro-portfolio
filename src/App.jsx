@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './Dashboard/Hero'
+import Projects from './Dashboard/Projects'
 import Footer from './components/Footer'
 import AboutPage from './pages/AboutPage'
 import ProjectsPage from './pages/ProjectsPage'
@@ -10,8 +11,15 @@ import BlogPage from './pages/BlogPage'
 import ResumePage from './pages/ResumePage'
 import ContactPage from './pages/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
+import {
+  HomeAboutSection,
+  HomeBlogSection,
+  HomeContactSection,
+  HomeResumeSection,
+  HomeServicesSection,
+} from './pages/HomeSections'
 
-const SITE_URL = 'https://sachinramasamy-cloud.github.io/pro-portfolio'
+const SITE_URL = 'https://sachinrtech.vercel.app'
 
 const PAGE_SEO = {
   '/': {
@@ -134,12 +142,12 @@ function HomePage() {
   return (
     <>
       <Hero />
-      <ProjectsPage />
-      <ServicesPage />
-      <AboutPage />
-      <BlogPage />
-      <ResumePage />
-      <ContactPage />
+      <Projects />
+      <HomeServicesSection />
+      <HomeAboutSection />
+      <HomeBlogSection />
+      <HomeResumeSection />
+      <HomeContactSection />
     </>
   )
 }

@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /404.html
 
-Sitemap: https://sachinramasamy-cloud.github.io/pro-portfolio/sitemap.xml
+Host: sachinrtech.vercel.app
+Sitemap: https://sachinrtech.vercel.app/sitemap.xml
+Sitemap: https://sachinrtech.vercel.app/sitemap-index.xml
