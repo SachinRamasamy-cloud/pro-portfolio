@@ -1,72 +1,79 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { NavLink } from 'react-router-dom'
 import { motion as Motion } from 'framer-motion'
 
 const LINKS = [
-  { label: 'Home', href: '#top', section: 'top' },
-  { label: 'Projects', href: '#projects', section: 'projects' },
-  { label: 'Services', href: '#services', section: 'services' },
-  { label: 'Experience', href: '#experience', section: 'experience' },
-  { label: 'Skills', href: '#skills', section: 'skills' },
-  { label: 'About', href: '#about', section: 'about' },
-  { label: 'Testimonials', href: '#testimonials', section: 'testimonials' },
-  { label: 'Contact', href: '#contact', section: 'contact' },
+  { label: 'Home', to: '/' },
+  { label: 'Projects', to: '/projects' },
+  { label: 'Services', to: '/services' },
+  { label: 'About', to: '/about' },
+  { label: 'Blog', to: '/blog' },
+  { label: 'Resume', to: '/resume' },
+  { label: 'Contact', to: '/contact' },
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
-  const [active, setActive] = useState('top')
-  const [progress, setProgress] = useState(0)
-  const sections = useMemo(() => LINKS.map((item) => item.section), [])
+  const progressRef = useRef(null)
+  const tickingRef = useRef(false)
+  const lastProgressRef = useRef(-1)
 
   useEffect(() => {
-    const onScroll = () => {
+    const updateProgress = () => {
       const pageHeight = document.documentElement.scrollHeight - window.innerHeight
-      const nextProgress = pageHeight > 0 ? (window.scrollY / pageHeight) * 100 : 0
-      setProgress(nextProgress)
+      const progress = pageHeight > 0 ? window.scrollY / pageHeight : 0
+      const rounded = Math.round(progress * 1000) / 1000
 
-      let current = 'top'
-      sections.forEach((id) => {
-        const element = document.getElementById(id)
-        if (element && window.scrollY >= element.offsetTop - 140) {
-          current = id
-        }
-      })
-      setActive(current)
+      if (progressRef.current && rounded !== lastProgressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`
+        lastProgressRef.current = rounded
+      }
+      tickingRef.current = false
+    }
+
+    const onScroll = () => {
+      if (tickingRef.current) return
+      tickingRef.current = true
+      window.requestAnimationFrame(updateProgress)
     }
 
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [sections])
+    window.addEventListener('resize', onScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
 
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-bg/85 backdrop-blur-md">
       <div className="h-[2px] w-full bg-transparent">
-        <Motion.div
+        <div
+          ref={progressRef}
           className="h-full bg-gradient-to-r from-accent to-[#b38b56]"
-          animate={{ width: `${progress}%` }}
-          transition={{ type: 'spring', stiffness: 120, damping: 20 }}
+          style={{ transform: 'scaleX(0)', transformOrigin: 'left center', willChange: 'transform' }}
         />
       </div>
 
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-8">
-        <a href="#top" className="font-display text-3xl text-text-primary">
+        <NavLink to="/" className="font-display text-3xl text-text-primary" onClick={() => setOpen(false)}>
           Sachin
-        </a>
+        </NavLink>
 
         <div className="hidden md:flex items-center gap-2">
           {LINKS.map((link) => (
-            <a
+            <NavLink
               key={link.label}
-              href={link.href}
-              className={`nav-pill ${active === link.section ? 'nav-pill-active' : ''}`}
+              to={link.to}
+              className={({ isActive }) => `nav-pill ${isActive ? 'nav-pill-active' : ''}`}
             >
               {link.label}
-            </a>
+            </NavLink>
           ))}
-          <a className="btn-primary ml-2" href="#contact">
+          <NavLink className="btn-primary ml-2" to="/contact">
             Let&apos;s Talk
-          </a>
+          </NavLink>
         </div>
 
         <button
@@ -89,20 +96,20 @@ export default function Navbar() {
         >
           <div className="flex flex-col gap-4">
             {LINKS.map((link) => (
-              <a
+              <NavLink
                 key={link.label}
-                href={link.href}
+                to={link.to}
                 onClick={() => setOpen(false)}
-                className={`text-text-secondary transition-colors hover:text-text-primary ${
-                  active === link.section ? 'text-accent' : ''
-                }`}
+                className={({ isActive }) =>
+                  `text-text-secondary transition-colors hover:text-text-primary ${isActive ? 'text-accent' : ''}`
+                }
               >
                 {link.label}
-              </a>
+              </NavLink>
             ))}
-            <a href="#contact" className="btn-primary mt-2 text-center" onClick={() => setOpen(false)}>
+            <NavLink to="/contact" className="btn-primary mt-2 text-center" onClick={() => setOpen(false)}>
               Let&apos;s Talk
-            </a>
+            </NavLink>
           </div>
         </Motion.div>
       )}

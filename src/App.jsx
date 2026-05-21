@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
 import Navbar from './components/Navbar'
 import Hero from './Dashboard/Hero'
 import Footer from './components/Footer'
@@ -66,15 +66,6 @@ const PAGE_SEO = {
   },
 }
 
-const HOME_LINKS = [
-  { title: 'Projects', description: 'See detailed project implementations and outcomes.', to: '/projects', icon: 'fa-layer-group' },
-  { title: 'Services', description: 'Explore freelance service offerings and delivery scope.', to: '/services', icon: 'fa-briefcase' },
-  { title: 'About', description: 'Review profile, experience, and technical strengths.', to: '/about', icon: 'fa-user' },
-  { title: 'Blog', description: 'Read technical notes and SaaS engineering insights.', to: '/blog', icon: 'fa-pen-nib' },
-  { title: 'Resume', description: 'Check recruiter-focused professional snapshot.', to: '/resume', icon: 'fa-file-lines' },
-  { title: 'Contact', description: 'Start a project or discuss a collaboration.', to: '/contact', icon: 'fa-envelope' },
-]
-
 function upsertMetaByName(name, content) {
   let element = document.head.querySelector(`meta[name="${name}"]`)
   if (!element) {
@@ -139,38 +130,16 @@ function ScrollToTop() {
   return null
 }
 
-function HomeOverviewSection() {
-  return (
-    <section className="bg-surface/40 px-6 py-20 md:px-12">
-      <div className="mx-auto max-w-6xl">
-        <div className="max-w-2xl">
-          <p className="mb-3 text-sm uppercase tracking-[0.2em] text-accent">Explore</p>
-          <h2 className="font-display text-4xl text-text-primary md:text-5xl">Dedicated Pages For Every Section</h2>
-          <p className="mt-4 text-text-secondary">
-            Use these endpoints to navigate to focused pages instead of one long combined page.
-          </p>
-        </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {HOME_LINKS.map((item) => (
-            <Link key={item.to} to={item.to} className="interactive-panel rounded-xl border border-border bg-white p-6">
-              <p className="text-sm uppercase tracking-[0.12em] text-accent">
-                <i className={`fa-solid ${item.icon} mr-2`} aria-hidden="true" />
-                {item.title}
-              </p>
-              <p className="mt-3 text-text-secondary">{item.description}</p>
-            </Link>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 function HomePage() {
   return (
     <>
       <Hero />
-      <HomeOverviewSection />
+      <ProjectsPage />
+      <ServicesPage />
+      <AboutPage />
+      <BlogPage />
+      <ResumePage />
+      <ContactPage />
     </>
   )
 }

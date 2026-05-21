@@ -84,7 +84,6 @@ function PlaceholderLink({ href, label, icon }) {
 function ProjectCard({ project, isOpen, onToggle }) {
   return (
     <Motion.article
-      layout
       whileHover={{ y: -3 }}
       className="project-card group rounded-xl border border-border/70 bg-white p-5"
     >
@@ -259,7 +258,7 @@ export default function Projects() {
 
         <p className="mt-4 text-sm text-text-muted">{visibleProjects.length} project(s) shown</p>
 
-        <Motion.div layout className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
           {visibleProjects.map((project) => (
             <ProjectCard
               key={project.id}
@@ -268,7 +267,7 @@ export default function Projects() {
               onToggle={() => setOpenProjectId((prev) => (prev === project.id ? null : project.id))}
             />
           ))}
-        </Motion.div>
+        </div>
 
         {visibleProjects.length === 0 && (
           <div className="mt-8 rounded-xl border border-border bg-white p-6 text-text-secondary">
