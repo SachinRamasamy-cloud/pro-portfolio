@@ -14,6 +14,7 @@ const LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const progressRef = useRef(null)
   const tickingRef = useRef(false)
   const lastProgressRef = useRef(-1)
@@ -23,6 +24,9 @@ export default function Navbar() {
       const pageHeight = document.documentElement.scrollHeight - window.innerHeight
       const progress = pageHeight > 0 ? window.scrollY / pageHeight : 0
       const rounded = Math.round(progress * 1000) / 1000
+      const scrolled = window.scrollY > 50
+
+      setIsScrolled(scrolled)
 
       if (progressRef.current && rounded !== lastProgressRef.current) {
         progressRef.current.style.transform = `scaleX(${progress})`
@@ -57,8 +61,21 @@ export default function Navbar() {
       </div>
 
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 md:px-8">
-        <NavLink to="/" className="font-display text-3xl text-text-primary" onClick={() => setOpen(false)}>
-          Sachin
+        <NavLink to="/" className="flex items-center overflow-hidden" onClick={() => setOpen(false)}>
+          <img
+            src="/logo.png"
+            alt="Sachin Logo"
+            className={`h-10 w-10 flex-shrink-0 transition-all duration-500 ${
+              isScrolled ? 'opacity-100 mr-0' : 'opacity-0 w-0 mr-0'
+            }`}
+          />
+          <span
+            className={`font-display text-2xl text-text-primary transition-all duration-500 ${
+              isScrolled ? 'opacity-0 w-0 ml-0' : 'opacity-100 w-auto ml-0'
+            }`}
+          >
+            Sachin
+          </span>
         </NavLink>
 
         <div className="hidden md:flex items-center gap-2">
