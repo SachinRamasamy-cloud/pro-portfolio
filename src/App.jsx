@@ -12,6 +12,8 @@ import BlogPage from './pages/BlogPage'
 import ResumePage from './pages/ResumePage'
 import ContactPage from './pages/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
+import ZoriqaDocs from './pages/ZoriqaDocs'
+import ZoriqaAnnouncement from './components/ZoriqaAnnouncement'
 import {
   HomeAboutSection,
   HomeBlogSection,
@@ -45,6 +47,7 @@ function HomePage() {
       <HomeBlogSection />
       <HomeResumeSection />
       <HomeContactSection />
+      <ZoriqaAnnouncement />
     </>
   )
 }
@@ -63,6 +66,7 @@ export default function App() {
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/contact" element={<ContactPage />} />
+          <Route path="/zoriqa" element={<ZoriqaDocs />} />
           <Route path="/404" element={<NotFoundPage />} />
           <Route path="*" element={<Navigate to="/404" replace />} />
         </Routes>

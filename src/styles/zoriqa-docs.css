@@ -1,0 +1,105 @@
+/* Custom Zoriqa documentation layout styles */
+
+:root {
+  --zq-sidebar-width: 18rem;
+  --zq-header-height: 4.5rem;
+}
+
+/* Enable smooth scrolling inside docs viewport sections */
+html {
+  scroll-padding-top: calc(var(--zq-header-height) + 2rem);
+}
+
+/* Custom scrollbar for sticky code sections and sidebar lists */
+.zq-sidebar-scroll::-webkit-scrollbar,
+.zq-code-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.zq-sidebar-scroll::-webkit-scrollbar-track,
+.zq-code-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.zq-sidebar-scroll::-webkit-scrollbar-thumb,
+.zq-code-scroll::-webkit-scrollbar-thumb {
+  background: rgba(139, 111, 71, 0.2);
+  border-radius: 9999px;
+}
+
+.zq-sidebar-scroll::-webkit-scrollbar-thumb:hover,
+.zq-code-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 111, 71, 0.4);
+}
+
+/* Sidebar navigation item overrides */
+.zq-nav-item {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #5c5c5c;
+  border-radius: 0.5rem;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  border-left: 2px solid transparent;
+}
+
+.zq-nav-item:hover {
+  color: #1a1a1a;
+  background: rgba(139, 111, 71, 0.04);
+}
+
+.zq-nav-item-active {
+  color: #8b6f47 !important;
+  background: rgba(139, 111, 71, 0.08) !important;
+  font-weight: 500;
+  border-left-color: #8b6f47;
+}
+
+/* Dark code terminal block adjustments */
+.zq-code-block {
+  font-family: 'Geist Mono', Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  background-color: #12100e;
+  border: 1px solid rgba(139, 111, 71, 0.15);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Token syntax highlighting style triggers */
+.zq-token-keyword { color: #d68545; font-weight: bold; }
+.zq-token-string { color: #9fbd82; }
+.zq-token-comment { color: #635c55; font-style: italic; }
+.zq-token-number { color: #cea668; }
+.zq-token-type { color: #8cb6c0; }
+.zq-token-property { color: #cbb480; }
+.zq-token-operator { color: #bca28c; }
+
+/* Interactive component mockups container background checks */
+.zq-component-sandbox {
+  background-image: radial-gradient(rgba(139, 111, 71, 0.08) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+  background-color: #FAF8F5;
+  border: 1px dashed #D6CFC2;
+}
+
+/* Command CLI blocks styles */
+.zq-cli-card {
+  background-color: #161412;
+  border: 1px solid rgba(139, 111, 71, 0.2);
+  transition: border-color 0.2s ease;
+}
+
+.zq-cli-card:hover {
+  border-color: rgba(139, 111, 71, 0.4);
+}
+
+/* Custom indicator animations */
+@keyframes zq-pulse-subtle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .75; transform: scale(1.02); }
+}
+
+.zq-live-indicator {
+  animation: zq-pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}

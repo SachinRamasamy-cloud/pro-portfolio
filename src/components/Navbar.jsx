@@ -5,6 +5,7 @@ import { motion as Motion } from 'framer-motion'
 const LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Projects', to: '/projects' },
+  { label: 'Zoriqa', to: '/zoriqa' },
   { label: 'Services', to: '/services' },
   { label: 'About', to: '/about' },
   { label: 'Blog', to: '/blog' },
@@ -15,9 +16,11 @@ const LINKS = [
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const progressRef = useRef(null)
   const tickingRef = useRef(false)
   const lastProgressRef = useRef(-1)
+  const moreRef = useRef(null)
 
   useEffect(() => {
     const updateProgress = () => {
@@ -49,6 +52,21 @@ export default function Navbar() {
       window.removeEventListener('resize', onScroll)
     }
   }, [])
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (moreRef.current && !moreRef.current.contains(event.target)) {
+        setMoreOpen(false)
+      }
+    }
+    document.addEventListener('mousedown', handleClickOutside)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [])
+
+  const MAIN_LINKS = LINKS.slice(0, 5)
+  const DROPDOWN_LINKS = LINKS.slice(5)
 
   return (
     <header className={`sticky top-0 z-50 border-b border-border/60 bg-bg/85 backdrop-blur-md transition-shadow duration-300 ${
@@ -88,15 +106,58 @@ export default function Navbar() {
         </NavLink>
 
         <div className="hidden md:flex items-center gap-2">
-          {LINKS.map((link) => (
-            <NavLink
-              key={link.label}
-              to={link.to}
-              className={({ isActive }) => `nav-pill ${isActive ? 'nav-pill-active' : ''}`}
+          {MAIN_LINKS.map((link) => {
+            const isZoriqa = link.label === 'Zoriqa'
+            return (
+              <NavLink
+                key={link.label}
+                to={link.to}
+                className={({ isActive }) => {
+                  if (isZoriqa) {
+                    return `nav-pill border border-accent/20 bg-accent/5 text-accent font-semibold flex items-center gap-1.5 hover:bg-accent/10 hover:border-accent/40 ${
+                      isActive ? 'bg-accent/15 border-accent/50 shadow-sm' : ''
+                    }`
+                  }
+                  return `nav-pill ${isActive ? 'nav-pill-active' : ''}`
+                }}
+              >
+                {link.label}
+                {isZoriqa && <span className="h-1.5 w-1.5 rounded-full bg-green-500 zq-live-indicator" />}
+              </NavLink>
+            )
+          })}
+
+          {/* More Dropdown */}
+          <div className="relative" ref={moreRef}>
+            <button
+              onClick={() => setMoreOpen(!moreOpen)}
+              className={`nav-pill flex items-center gap-1 border border-transparent hover:border-border hover:bg-white/50 text-text-secondary hover:text-text-primary transition-all ${
+                moreOpen ? 'border-border bg-white/70 text-text-primary' : ''
+              }`}
+              aria-expanded={moreOpen}
             >
-              {link.label}
-            </NavLink>
-          ))}
+              More <i className="fa-solid fa-chevron-down text-[10px]" />
+            </button>
+            {moreOpen && (
+              <div className="absolute right-0 mt-2 w-40 rounded-lg border border-border bg-bg p-1.5 shadow-lg z-50 animate-in fade-in slide-in-from-top-1 duration-150">
+                {DROPDOWN_LINKS.map((link) => (
+                  <NavLink
+                    key={link.label}
+                    to={link.to}
+                    onClick={() => setMoreOpen(false)}
+                    className={({ isActive }) =>
+                      `block rounded-md px-3.5 py-2 text-xs text-text-secondary hover:bg-accent/5 hover:text-accent transition-colors ${
+                        isActive ? 'text-accent font-bold bg-accent/10' : ''
+                      }`
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                ))}
+              </div>
+            )}
+          </div>
+
           <NavLink className="btn-primary ml-2" to="/contact">
             Let&apos;s Talk
           </NavLink>
@@ -121,18 +182,27 @@ export default function Navbar() {
           className="border-t border-border bg-surface px-6 py-5 md:hidden"
         >
           <div className="flex flex-col gap-4">
-            {LINKS.map((link) => (
-              <NavLink
-                key={link.label}
-                to={link.to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `text-text-secondary transition-colors hover:text-text-primary ${isActive ? 'text-accent' : ''}`
-                }
-              >
-                {link.label}
-              </NavLink>
-            ))}
+            {LINKS.map((link) => {
+              const isZoriqa = link.label === 'Zoriqa'
+              return (
+                <NavLink
+                  key={link.label}
+                  to={link.to}
+                  onClick={() => setOpen(false)}
+                  className={({ isActive }) => {
+                    if (isZoriqa) {
+                      return `flex items-center gap-1.5 font-semibold text-accent transition-colors ${
+                        isActive ? 'underline decoration-2 underline-offset-4' : ''
+                      }`
+                    }
+                    return `text-text-secondary transition-colors hover:text-text-primary ${isActive ? 'text-accent' : ''}`
+                  }}
+                >
+                  {link.label}
+                  {isZoriqa && <span className="h-1.5 w-1.5 rounded-full bg-green-500 zq-live-indicator" />}
+                </NavLink>
+              )
+            })}
             <NavLink to="/contact" className="btn-primary mt-2 text-center" onClick={() => setOpen(false)}>
               Let&apos;s Talk
             </NavLink>
