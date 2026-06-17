@@ -7,7 +7,7 @@ export default function ZoriqaAnnouncement() {
 
   useEffect(() => {
     // Check if user has already dismissed the popup announcement
-    const dismissed = localStorage.getItem('zoriqa_released_announcement')
+    const dismissed = localStorage.getItem('zoriqa_announcement_v12')
     if (!dismissed) {
       // Show announcement after a short 1.2s delay to not disrupt initial load
       const timer = setTimeout(() => {
@@ -19,7 +19,7 @@ export default function ZoriqaAnnouncement() {
 
   const handleDismiss = () => {
     setVisible(false)
-    localStorage.setItem('zoriqa_released_announcement', 'dismissed')
+    localStorage.setItem('zoriqa_announcement_v12', 'dismissed')
   }
 
   return (
@@ -53,7 +53,7 @@ export default function ZoriqaAnnouncement() {
                 Zoriqa Language V1.2 Live!
               </h4>
               <p className="mt-1.5 text-xs text-text-secondary leading-relaxed">
-                Explore a compiles-to-pure-HTML frontend language with JIT styling utilities, reactive bindings, and custom layout slots.
+                Zoriqa is a modern programming language designed for simplicity, readability, and rapid development.
               </p>
 
               <div className="mt-4 flex items-center gap-3">
