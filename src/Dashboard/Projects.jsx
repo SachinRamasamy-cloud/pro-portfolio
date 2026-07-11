@@ -3,6 +3,7 @@ import { AnimatePresence, motion as Motion } from 'framer-motion'
 import giftyImage from '../assets/gifty.webp'
 import pulseImage from '../assets/pulse.webp'
 import zenkaiImage from '../assets/zenkai.webp'
+import loadflowImage from '../assets/loadflowImage.png'
 
 const PROJECTS = [
   {
@@ -56,6 +57,34 @@ const PROJECTS = [
     repo: 'https://github.com/SachinRamasamy-cloud/zenkai',
     live: 'https://sachinramasamy-cloud.github.io/zenkai/',
   },
+  {
+  id: 4,
+  title: 'LoadFlow',
+  year: 2026,
+  featured: true,
+  category: 'Infrastructure',
+  summary:
+    'Visual load balancer monitoring dashboard with health-aware routing, backend simulation, real-time metrics, and concurrent load testing.',
+  details:
+    'Built a full-stack load-balancing system that distributes incoming HTTP requests across fast, slow, and unstable backend services. The platform visualizes backend health, request distribution, latency, success rates, failures, retries, and routing decisions through an Angular dashboard.',
+  scope:
+    'Angular and TypeScript monitoring dashboard, FastAPI reverse proxy, Round Robin and Weighted Round Robin algorithms, health checks, retry and failover handling, simulated backend services, Docker networking, and concurrent testing with up to 5,000 requests.',
+  engagement: 'Infrastructure-focused full stack implementation',
+  outcome:
+    'Demonstrates how health-aware load balancing works in a multi-service environment and provides clear operational visibility into traffic distribution, backend performance, latency, and failure behavior.',
+  stack: [
+    'Angular',
+    'TypeScript',
+    'Tailwind CSS',
+    'FastAPI',
+    'Python',
+    'Docker',
+    'Docker Compose',
+  ],
+  image: loadflowImage,
+  repo: 'https://github.com/SachinRamasamy-cloud/loadbalancer',
+  live: 'https://loadbalancer-chi.vercel.app/dashboard',
+},
 ]
 
 const FILTERS = ['All', 'FinTech', 'Infrastructure', 'Media']
