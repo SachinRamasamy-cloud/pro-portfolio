@@ -18,8 +18,8 @@ export const PROJECTS = [
       "PostgreSQL",
       "Redis"
     ],
-    "image": "/projects/alcor.svg",
-    "imageAlt": "ALCOR conceptual learning pipeline",
+    "image": "/projects/alcor-home.webp",
+    "imageAlt": "ALCOR homepage showing anime discovery and personal library navigation",
     "repo": "https://github.com/SachinRamasamy-cloud/alcor",
     "live": null
   },
