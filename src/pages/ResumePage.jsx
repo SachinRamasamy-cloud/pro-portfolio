@@ -1,34 +1,16 @@
 import { Link } from 'react-router-dom'
 import PageSeo from '../components/PageSeo'
+import { experience, skills } from '../data/profile'
 
-const CONTACT_EMAIL = 'dev.sachinramasamy@gmail.com'
-
-const EXPERIENCE_SUMMARY = [
-  {
-    role: 'Freelance SaaS & Web Application Developer',
-    period: '2025 - Present',
-    highlights: ['MVP delivery from scope to deployment', 'Backend API and auth architecture', 'Client-facing iteration cycles'],
-  },
-  {
-    role: 'Full Stack Developer, Dromolys',
-    period: 'February 2026 - Present',
-    highlights: ['MERN feature development', 'REST API task flows', 'Production debugging and bug resolution'],
-  },
-]
-
-const SKILL_MATRIX = [
-  { area: 'Frontend', stack: 'React, Responsive UI, Component Architecture' },
-  { area: 'Backend', stack: 'Node.js, Express, REST APIs, Authentication' },
-  { area: 'Database', stack: 'MongoDB, Redis, Data Modeling' },
-  { area: 'Delivery', stack: 'GitHub Workflow, Deployment Support, Feature Iteration' },
-]
+const EXPERIENCE_SUMMARY = experience.map(item => ({ role: item.title + ', ' + item.company, period: item.period, highlights: item.points }))
+const SKILL_MATRIX = Object.entries(skills).map(([area, values]) => ({ area, stack: values.join(', ') }))
 
 export default function ResumePage() {
   return (
     <>
       <PageSeo
         title="Resume | Sachin Portfolio"
-        description="Recruiter-focused resume page covering experience timeline, skill matrix, and full-stack SaaS delivery profile."
+        description="Professional experience, skills, selected projects and downloadable resume."
         path="/resume"
       />
       <section className="px-6 pb-14 pt-20 md:px-12">
@@ -36,25 +18,25 @@ export default function ResumePage() {
           <p className="text-sm uppercase tracking-[0.2em] text-accent">Resume</p>
           <h1 className="mt-3 font-display text-4xl text-text-primary md:text-6xl">Recruiter-Friendly Professional Profile</h1>
           <p className="mt-5 max-w-3xl text-text-secondary">
-            Snapshot of experience, stack depth, and delivery ownership for full stack SaaS and web application roles.
+            Snapshot of experience, technical skills and end-to-end engineering ownership.
           </p>
 
           <div className="mt-8 grid gap-4 md:grid-cols-4">
             <article className="rounded-lg border border-border bg-surface px-4 py-4">
               <p className="text-xs uppercase tracking-[0.1em] text-text-muted">Experience</p>
-              <p className="mt-2 text-sm font-medium text-text-primary">2+ Years Practical Build Work</p>
+              <p className="mt-2 text-sm font-medium text-text-primary">Feb 2026 - Present</p>
             </article>
             <article className="rounded-lg border border-border bg-surface px-4 py-4">
               <p className="text-xs uppercase tracking-[0.1em] text-text-muted">Focus</p>
-              <p className="mt-2 text-sm font-medium text-text-primary">SaaS + Product Web Apps</p>
+              <p className="mt-2 text-sm font-medium text-text-primary">Full-Stack Engineering</p>
             </article>
             <article className="rounded-lg border border-border bg-surface px-4 py-4">
               <p className="text-xs uppercase tracking-[0.1em] text-text-muted">Stack</p>
-              <p className="mt-2 text-sm font-medium text-text-primary">MERN + Redis</p>
+              <p className="mt-2 text-sm font-medium text-text-primary">React / Python / PostgreSQL</p>
             </article>
             <article className="rounded-lg border border-border bg-surface px-4 py-4">
               <p className="text-xs uppercase tracking-[0.1em] text-text-muted">Location</p>
-              <p className="mt-2 text-sm font-medium text-text-primary">India (IST)</p>
+              <p className="mt-2 text-sm font-medium text-text-primary">Kochi, Kerala</p>
             </article>
           </div>
         </div>
@@ -100,14 +82,14 @@ export default function ResumePage() {
 
       <section className="bg-surface/40 px-6 py-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-10">
-          <h3 className="font-display text-4xl text-text-primary">Interested In Full Resume PDF?</h3>
+          <h3 className="font-display text-4xl text-text-primary">Download My Resume</h3>
           <p className="mt-3 text-text-secondary">
-            Request the complete CV with project-by-project breakdown, role responsibilities, and technology specifics.
+            B.Sc. Information Technology, Thunchath Ezhuthachan College (2025). Download the one-page resume for experience and selected project details.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a href={`mailto:${CONTACT_EMAIL}`} className="btn-primary">
-              <i className="fa-regular fa-envelope mr-2" aria-hidden="true" />
-              Request Full CV
+            <a href="/Sachin_Ramasamy_Resume.pdf" download className="btn-primary">
+              <i className="fa-solid fa-file-pdf mr-2" aria-hidden="true" />
+              Download PDF
             </a>
             <Link to="/contact" className="btn-secondary">
               <i className="fa-regular fa-message mr-2" aria-hidden="true" />

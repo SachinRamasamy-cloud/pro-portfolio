@@ -3,24 +3,24 @@ import Projects from '../Dashboard/Projects'
 import PageSeo from '../components/PageSeo'
 
 const PROJECT_FACTS = [
-  { label: 'Projects Delivered', value: '10+' },
-  { label: 'Primary Domain', value: 'SaaS + Web Apps' },
-  { label: 'Typical Stack', value: 'MERN + Redis' },
-  { label: 'Delivery Mode', value: 'End-to-End' },
+  { label: 'Selected Projects', value: '4' },
+  { label: 'Primary Domain', value: 'Software Engineering' },
+  { label: 'Core Focus', value: 'Systems & Algorithms' },
+  { label: 'Approach', value: 'Problem-Driven' },
 ]
 
 const WORK_APPROACH = [
   {
     title: 'Problem-Led Scoping',
-    text: 'Every build starts with business use case mapping before writing UI or API code.',
+    text: 'Identify the underlying problem before choosing the architecture or tools.',
   },
   {
     title: 'Execution With Milestones',
     text: 'Features are shipped in milestones with review checkpoints to avoid late surprises.',
   },
   {
-    title: 'Deployment-Ready Handover',
-    text: 'Projects are structured with maintainable code, docs, and practical post-launch support.',
+    title: 'Validation & Documentation',
+    text: 'Document trade-offs, tests and limitations; distinguish development prototypes from production qualification.',
   },
 ]
 
@@ -29,7 +29,7 @@ export default function ProjectsPage() {
     <>
       <PageSeo
         title="Projects | Sachin Portfolio"
-        description="Explore SaaS and web application projects with implementation scope, stack decisions, and delivery outcomes."
+        description="Explore independent engineering case studies, architecture decisions and implementation evidence."
         path="/projects"
       />
       <section className="px-6 pb-12 pt-20 md:px-12">
@@ -37,7 +37,7 @@ export default function ProjectsPage() {
           <p className="text-sm uppercase tracking-[0.2em] text-accent">Projects</p>
           <h1 className="mt-3 font-display text-4xl text-text-primary md:text-6xl">Implementation-Focused Project Portfolio</h1>
           <p className="mt-5 max-w-3xl text-text-secondary">
-            Selected product builds with clear business outcomes, architecture decisions, and delivery scope. This page is designed for clients who need proof of practical execution depth.
+            Four independent engineering projects exploring personalization, centralized developer infrastructure, workload-aware routing and language design.
           </p>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -72,11 +72,11 @@ export default function ProjectsPage() {
           <div className="mt-10 flex flex-wrap gap-3">
             <Link to="/contact" className="btn-primary">
               <i className="fa-regular fa-message mr-2" aria-hidden="true" />
-              Discuss Your Project
+              Discuss Opportunities
             </Link>
-            <Link to="/services" className="btn-secondary">
+            <Link to="/capabilities" className="btn-secondary">
               <i className="fa-solid fa-briefcase mr-2" aria-hidden="true" />
-              View Services
+              View Capabilities
             </Link>
           </div>
         </div>

@@ -18,8 +18,8 @@ const BLOG_POSTS = [
     date: 'April 2026',
   },
   {
-    title: 'Freelance Delivery Workflow For Faster Client Cycles',
-    excerpt: 'My repeatable workflow for requirement capture, milestone planning, deployment handover, and post-launch support.',
+    title: 'Designing Reliable Background Workflows',
+    excerpt: 'Considerations for retries, idempotency and recoverable execution.',
     category: 'Delivery',
     date: 'March 2026',
   },
@@ -95,9 +95,9 @@ export default function BlogPage() {
 
           <article className="rounded-xl border border-border bg-white p-6 md:p-8">
             <p className="text-sm uppercase tracking-[0.2em] text-accent">Collaboration</p>
-            <h3 className="mt-3 font-display text-4xl text-text-primary">Need A Build Partner?</h3>
+            <h3 className="mt-3 font-display text-4xl text-text-primary">Interested In Engineering Collaboration?</h3>
             <p className="mt-4 text-text-secondary">
-              If these technical notes align with how your team builds, we can discuss product execution for your roadmap.
+              Connect to discuss technical ideas, engineering roles or collaboration.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to="/contact" className="btn-primary">

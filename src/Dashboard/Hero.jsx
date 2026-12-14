@@ -1,9 +1,9 @@
-const TECH_BADGES = ['SaaS', 'Web Applications', 'React', 'Node.js', 'API Architecture', 'MongoDB']
+const TECH_BADGES = ['React', 'TypeScript', 'Python', 'FastAPI', 'Node.js', 'PostgreSQL', 'Rust', 'Docker']
 
-const FREELANCE_HIGHLIGHTS = [
-  { label: 'Hourly Pricing', value: '$15/hr' },
-  { label: 'Project Type', value: 'SaaS + Web Apps' },
-  { label: 'Availability', value: '20+ hrs/week' },
+const ENGINEERING_HIGHLIGHTS = [
+  { label: 'Engineering', value: 'Full-Stack' },
+  { label: 'Core Focus', value: 'System Design' },
+  { label: 'Selected Work', value: '04 Projects' },
 ]
 
 export default function Hero() {
@@ -16,15 +16,15 @@ export default function Hero() {
       <div className="mx-auto max-w-3xl flex flex-col items-center text-center gap-6 z-10">
         <p className="hero-kicker">
           <i className="fa-solid fa-code-branch mr-2" aria-hidden="true" />
-          Freelance SaaS & Web Application Expert
+          Full-Stack Software Engineer
         </p>
 
         <h1 className="font-display text-4xl leading-tight text-text-primary md:text-6xl">
-          I Build SaaS Products And Web Applications End-to-End.
+          I Build Software That Solves Real Problems.
         </h1>
 
         <p className="mt-2 text-base leading-relaxed text-text-secondary md:text-lg max-w-2xl">
-          I help founders and businesses plan, build, and ship reliable web products with clean frontend, scalable backend, and practical deployment structure.
+          I&apos;m Sachin, a Full-Stack Software Engineer building applications from interface to infrastructure. I work across backend systems, intelligent algorithms, databases and product architecture to turn complex problems into practical software solutions.
         </p>
 
         <div className="mt-3 flex flex-wrap justify-center gap-2">
@@ -34,7 +34,7 @@ export default function Hero() {
         </div>
 
         <div className="mt-5 grid gap-4 grid-cols-1 sm:grid-cols-3 w-full">
-          {FREELANCE_HIGHLIGHTS.map((item) => (
+          {ENGINEERING_HIGHLIGHTS.map((item) => (
             <article key={item.label} className="hero-highlight-card">
               <p className="hero-highlight-label">{item.label}</p>
               <p className="hero-highlight-value">{item.value}</p>
@@ -47,10 +47,10 @@ export default function Hero() {
             <i className="fa-solid fa-layer-group mr-2" aria-hidden="true" />
             View Projects
           </a>
-          <button type="button" className="btn-secondary" title="Add resume link later">
+          <a href="/Sachin_Ramasamy_Resume.pdf" download className="btn-secondary">
             <i className="fa-solid fa-file-lines mr-2" aria-hidden="true" />
-            Resume
-          </button>
+            Download Resume
+          </a>
           <a href="#contact" className="btn-secondary">
             <i className="fa-regular fa-message mr-2" aria-hidden="true" />
             Contact

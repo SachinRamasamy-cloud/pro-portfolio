@@ -12,7 +12,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!sitemap.xml|robots.txt).*)",
+      "source": "/((?!sitemap.xml|robots.txt|Sachin_Ramasamy_Resume.pdf|projects/.*[.]svg).*)",
       "destination": "/"
     }
   ]

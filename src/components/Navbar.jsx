@@ -5,8 +5,8 @@ import { motion as Motion } from 'framer-motion'
 const LINKS = [
   { label: 'Home', to: '/' },
   { label: 'Projects', to: '/projects' },
-  { label: 'Zoriqa', to: '/zoriqa' },
-  { label: 'Services', to: '/services' },
+  { label: 'Korlix', to: '/korlix' },
+  { label: 'Capabilities', to: '/capabilities' },
   { label: 'About', to: '/about' },
   { label: 'Blog', to: '/blog' },
   { label: 'Resume', to: '/resume' },
@@ -107,13 +107,13 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-2">
           {MAIN_LINKS.map((link) => {
-            const isZoriqa = link.label === 'Zoriqa'
+            const isKorlix = link.label === 'Korlix'
             return (
               <NavLink
                 key={link.label}
                 to={link.to}
                 className={({ isActive }) => {
-                  if (isZoriqa) {
+                  if (isKorlix) {
                     return `nav-pill border border-accent/20 bg-accent/5 text-accent font-semibold flex items-center gap-1.5 hover:bg-accent/10 hover:border-accent/40 ${
                       isActive ? 'bg-accent/15 border-accent/50 shadow-sm' : ''
                     }`
@@ -122,7 +122,7 @@ export default function Navbar() {
                 }}
               >
                 {link.label}
-                {isZoriqa && <span className="h-1.5 w-1.5 rounded-full bg-green-500 zq-live-indicator" />}
+                {isKorlix && <span className="h-1.5 w-1.5 rounded-full bg-green-500 zq-live-indicator" />}
               </NavLink>
             )
           })}
@@ -183,14 +183,14 @@ export default function Navbar() {
         >
           <div className="flex flex-col gap-4">
             {LINKS.map((link) => {
-              const isZoriqa = link.label === 'Zoriqa'
+              const isKorlix = link.label === 'Korlix'
               return (
                 <NavLink
                   key={link.label}
                   to={link.to}
                   onClick={() => setOpen(false)}
                   className={({ isActive }) => {
-                    if (isZoriqa) {
+                    if (isKorlix) {
                       return `flex items-center gap-1.5 font-semibold text-accent transition-colors ${
                         isActive ? 'underline decoration-2 underline-offset-4' : ''
                       }`
@@ -199,7 +199,7 @@ export default function Navbar() {
                   }}
                 >
                   {link.label}
-                  {isZoriqa && <span className="h-1.5 w-1.5 rounded-full bg-green-500 zq-live-indicator" />}
+                  {isKorlix && <span className="h-1.5 w-1.5 rounded-full bg-green-500 zq-live-indicator" />}
                 </NavLink>
               )
             })}

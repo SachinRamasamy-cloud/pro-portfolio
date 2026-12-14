@@ -6,20 +6,20 @@ const CONTACT_EMAIL = 'dev.sachinramasamy@gmail.com'
 const CONTACT_PHONE = '9361453585'
 
 const RESPONSE_INFO = [
-  { label: 'Response Window', value: 'Within 24 hours' },
-  { label: 'Primary Work Type', value: 'SaaS + Product Web Apps' },
-  { label: 'Engagement Mode', value: 'Freelance / Contract' },
+  { label: 'Location', value: 'Kochi, Kerala' },
+  { label: 'Primary Work Type', value: 'Software Engineering' },
+  { label: 'Engagement Mode', value: 'Roles & Collaboration' },
   { label: 'Timezone', value: 'IST (Flexible overlap)' },
 ]
 
 const CONTACT_FAQ = [
   {
     q: 'What should I send in first message?',
-    a: 'Share your product idea, current stage, timeline, and must-have features. I can structure the next technical steps from there.',
+    a: 'Share the opportunity, technical context and relevant details.',
   },
   {
-    q: 'Can we start with a small milestone?',
-    a: 'Yes. I typically recommend a scoped first milestone to reduce risk and align execution style.',
+    q: 'Can we discuss your projects?',
+    a: 'Yes. The selected projects include repository links and implementation details.',
   },
   {
     q: 'Do you work with existing teams?',
@@ -72,15 +72,15 @@ export default function ContactPage() {
     <>
       <PageSeo
         title="Contact | Sachin Portfolio"
-        description="Contact Sachin for SaaS and web application development, project collaboration, and freelance engagement."
+        description="Contact Sachin about software engineering opportunities and technical collaboration."
         path="/contact"
       />
       <section className="px-6 pb-14 pt-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-12">
           <p className="text-sm uppercase tracking-[0.2em] text-accent">Contact</p>
-          <h1 className="mt-3 font-display text-4xl text-text-primary md:text-6xl">Let&apos;s Discuss Your Product Build</h1>
+          <h1 className="mt-3 font-display text-4xl text-text-primary md:text-6xl">Let&apos;s Discuss Opportunities</h1>
           <p className="mt-5 max-w-3xl text-text-secondary">
-            I work with founders and teams on SaaS and web application delivery. Share your idea, timeline, and constraints to get a practical execution path.
+            Connect about full-stack engineering opportunities, technical challenges and collaboration.
           </p>
 
           <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -122,7 +122,7 @@ export default function ContactPage() {
                 <i className="fa-brands fa-github mr-2" aria-hidden="true" />
                 GitHub
               </a>
-              <a className="btn-secondary" href="https://www.linkedin.com/in/sachin-ramasamy-5146092b5/" target="_blank" rel="noreferrer">
+              <a className="btn-secondary" href="https://www.linkedin.com/in/m-sachin-ramasamy-5146092b5/" target="_blank" rel="noreferrer">
                 <i className="fa-brands fa-linkedin mr-2" aria-hidden="true" />
                 LinkedIn
               </a>
@@ -139,8 +139,8 @@ export default function ContactPage() {
           </div>
 
           <form onSubmit={onSubmit} className="rounded-xl border border-border bg-white p-8 md:p-10">
-            <p className="text-sm uppercase tracking-[0.2em] text-accent">Project Form</p>
-            <h2 className="mt-3 font-display text-4xl text-text-primary">Share Your Requirement</h2>
+            <p className="text-sm uppercase tracking-[0.2em] text-accent">Contact Form</p>
+            <h2 className="mt-3 font-display text-4xl text-text-primary">Share Your Message</h2>
 
             <div className="mt-6 grid gap-4">
               <label className="text-sm text-text-secondary" htmlFor="name">Name</label>
@@ -172,7 +172,7 @@ export default function ContactPage() {
                 onChange={onChange}
                 rows={7}
                 className="rounded-lg border border-border bg-white px-4 py-3 outline-none focus:border-accent"
-                placeholder="Project overview, current stage, and timeline"
+                placeholder="Role, project or collaboration details"
               />
 
               <button type="submit" className="btn-primary w-fit">Send Message</button>

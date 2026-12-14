@@ -12,8 +12,8 @@ import BlogPage from './pages/BlogPage'
 import ResumePage from './pages/ResumePage'
 import ContactPage from './pages/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
-import ZoriqaDocs from './pages/ZoriqaDocs'
-import ZoriqaAnnouncement from './components/ZoriqaAnnouncement'
+import KorlixDocs from './pages/KorlixDocs'
+import KorlixAnnouncement from './components/KorlixAnnouncement'
 import {
   HomeAboutSection,
   HomeBlogSection,
@@ -36,8 +36,8 @@ function HomePage() {
   return (
     <>
       <PageSeo
-        title="Sachin | SaaS & Web Application Developer"
-        description="Freelance SaaS and web application developer portfolio with production-ready projects, services, and contact details."
+        title="Sachin Ramasamy | Full-Stack Software Engineer"
+        description="Full-stack engineering portfolio featuring adaptive learning, API infrastructure, distributed systems and compiler design."
         path="/"
       />
       <Hero />
@@ -47,7 +47,7 @@ function HomePage() {
       <HomeBlogSection />
       <HomeResumeSection />
       <HomeContactSection />
-      <ZoriqaAnnouncement />
+      <KorlixAnnouncement />
     </>
   )
 }
@@ -62,11 +62,13 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/services" element={<ServicesPage />} />
+          <Route path="/capabilities" element={<ServicesPage />} />
+          <Route path="/services" element={<Navigate to="/capabilities" replace />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/resume" element={<ResumePage />} />
           <Route path="/contact" element={<ContactPage />} />
-          <Route path="/zoriqa" element={<ZoriqaDocs />} />
+          <Route path="/korlix" element={<KorlixDocs />} />
+          <Route path="/zoriqa" element={<Navigate to="/korlix" replace />} />
           <Route path="/404" element={<NotFoundPage />} />
           <Route path="*" element={<Navigate to="/404" replace />} />
         </Routes>

@@ -1,60 +1,29 @@
 import { Link } from 'react-router-dom'
 import PageSeo from '../components/PageSeo'
+import { capabilities as SERVICES } from '../data/profile'
 
-const SERVICES = [
-  {
-    title: 'SaaS MVP Development',
-    description: 'End-to-end MVP delivery with auth, subscription-ready flow, dashboard, and API integration.',
-    includes: ['Requirement Mapping', 'Frontend + Backend Build', 'Deployment Support'],
-  },
-  {
-    title: 'Web App Architecture',
-    description: 'Scalable frontend + backend structure with reusable components, modular APIs, and clean database models.',
-    includes: ['System Blueprint', 'API Contracts', 'Database Modeling'],
-  },
-  {
-    title: 'Feature Development',
-    description: 'New feature implementation, existing codebase improvements, bug fixing, and optimization.',
-    includes: ['Feature Upgrades', 'Code Refactors', 'Performance Tuning'],
-  },
-]
-
-const ENGAGEMENT_STEPS = [
-  'Discovery call and scope breakdown',
-  'Milestone and estimate planning',
-  'Execution with weekly updates',
-  'QA, deployment, and handover notes',
-]
+const ENGAGEMENT_STEPS = ['Understand the underlying problem', 'Define architecture and trade-offs', 'Implement and validate the solution', 'Document limitations and maintainability']
 
 const SERVICE_FAQ = [
-  {
-    q: 'Do you work on existing codebases?',
-    a: 'Yes. I can join ongoing projects, audit code quality, and ship features without rewriting everything.',
-  },
-  {
-    q: 'Can you handle full product delivery alone?',
-    a: 'Yes for many MVPs. For larger scope, I can still own architecture and core modules while coordinating contributors.',
-  },
-  {
-    q: 'Do you provide post-launch support?',
-    a: 'Yes. Bug fixes, performance checks, and iterative feature improvements are available after launch.',
-  },
+  { q: 'How do I choose an architecture?', a: 'Start with the requirements and constraints, then choose technologies suited to the problem.' },
+  { q: 'What systems do I explore?', a: 'Full-stack applications, adaptive learning, API infrastructure, distributed systems and compiler design.' },
+  { q: 'How do I assess reliability?', a: 'Use targeted tests, explicit failure scenarios and documented validation evidence.' },
 ]
 
 export default function ServicesPage() {
   return (
     <>
       <PageSeo
-        title="Services | Sachin Portfolio"
-        description="Freelance services for SaaS MVP development, web app architecture, feature delivery, and post-launch support."
-        path="/services"
+        title="Capabilities | Sachin Portfolio"
+        description="Engineering capabilities across full-stack applications, backend systems and applied algorithms."
+        path="/capabilities"
       />
       <section className="bg-surface/40 px-6 pb-14 pt-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-12">
-          <p className="text-sm uppercase tracking-[0.2em] text-accent">Services</p>
-          <h1 className="mt-3 font-display text-4xl text-text-primary md:text-6xl">Freelance Services Built For Product Outcomes</h1>
+          <p className="text-sm uppercase tracking-[0.2em] text-accent">Capabilities</p>
+          <h1 className="mt-3 font-display text-4xl text-text-primary md:text-6xl">Engineering Capabilities</h1>
           <p className="mt-5 max-w-3xl text-text-secondary">
-            Service offerings focused on helping founders and teams move from idea to working product with production-ready engineering discipline.
+            A problem-driven approach to application architecture, backend systems and applied algorithms.
           </p>
         </div>
       </section>
@@ -82,7 +51,7 @@ export default function ServicesPage() {
         <div className="mx-auto max-w-6xl grid gap-8 md:grid-cols-2">
           <article className="rounded-xl border border-border bg-white p-6 md:p-8">
             <p className="text-sm uppercase tracking-[0.2em] text-accent">Workflow</p>
-            <h3 className="mt-3 font-display text-4xl text-text-primary">How Engagement Works</h3>
+            <h3 className="mt-3 font-display text-4xl text-text-primary">How I Approach Engineering</h3>
             <ol className="mt-5 space-y-3 text-text-secondary">
               {ENGAGEMENT_STEPS.map((step, index) => (
                 <li key={step}>
@@ -95,7 +64,7 @@ export default function ServicesPage() {
 
           <article className="rounded-xl border border-border bg-white p-6 md:p-8">
             <p className="text-sm uppercase tracking-[0.2em] text-accent">FAQ</p>
-            <h3 className="mt-3 font-display text-4xl text-text-primary">Common Questions</h3>
+            <h3 className="mt-3 font-display text-4xl text-text-primary">Engineering Approach</h3>
             <div className="mt-5 space-y-4">
               {SERVICE_FAQ.map((item) => (
                 <div key={item.q} className="rounded-lg border border-border bg-surface p-4">
@@ -110,11 +79,11 @@ export default function ServicesPage() {
         <div className="mx-auto mt-10 max-w-6xl flex flex-wrap gap-3">
           <Link to="/contact" className="btn-primary">
             <i className="fa-regular fa-message mr-2" aria-hidden="true" />
-            Start A Service Discussion
+            Discuss Opportunities
           </Link>
           <Link to="/projects" className="btn-secondary">
             <i className="fa-solid fa-layer-group mr-2" aria-hidden="true" />
-            View Project Evidence
+            View Engineering Projects
           </Link>
         </div>
       </section>

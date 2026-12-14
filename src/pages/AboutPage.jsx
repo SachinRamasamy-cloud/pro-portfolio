@@ -1,52 +1,14 @@
 import { useMemo } from 'react'
 import PageSeo from '../components/PageSeo'
-
-const EXPERIENCE = [
-  {
-    title: 'Freelance SaaS & Web Application Developer',
-    company: 'Independent',
-    period: '2025 - Present',
-    points: [
-      'Delivering complete SaaS and web application builds from planning to deployment.',
-      'Handling frontend architecture, backend APIs, authentication, and database design.',
-      'Supporting clients with feature upgrades, bug fixing, and performance improvements.',
-    ],
-  },
-  {
-    title: 'Full Stack Developer',
-    company: 'Dromolys',
-    period: 'February 2026 - Present',
-    points: [
-      'Building and maintaining full-stack features across MERN modules.',
-      'Working on REST APIs, backend task flows, and production-ready debugging.',
-      'Contributing through GitHub workflow, pull requests, and iterative fixes.',
-    ],
-  },
-  {
-    title: 'Internship Trainee',
-    company: 'Luminar Technolab',
-    period: 'June 2025 - November 2025',
-    points: [
-      'Built practical web applications and strengthened JavaScript + React foundations.',
-      'Implemented API integration, form handling, and responsive interfaces.',
-      'Moved from learning mode into project execution with real deadlines.',
-    ],
-  },
-]
-
-const SKILLS = {
-  SaaSDevelopment: ['MERN Stack', 'React', 'Node.js', 'Express', 'MongoDB', 'REST API'],
-  Architecture: ['System Design', 'API Architecture', 'Database Design', 'Authentication Flow', 'Role-Based Access'],
-  Delivery: ['GitHub Workflow', 'Deployment Support', 'Debugging', 'Performance Optimization', 'Client Collaboration'],
-}
+import { experience as EXPERIENCE, skills as SKILLS } from '../data/profile'
 
 const PROFILE_DETAILS = [
-  { label: 'Primary Expertise', value: 'SaaS Platforms & Web Applications' },
-  { label: 'Hourly Pricing', value: '$40/hour (editable)' },
-  { label: 'Engagement Model', value: 'Hourly / Fixed Scope' },
-  { label: 'Availability', value: 'Open for New Projects' },
-  { label: 'Timezone', value: 'IST (Flexible with overlap)' },
-  { label: 'Location', value: 'India' },
+  { label: 'Primary Expertise', value: 'Full-Stack Engineering' },
+  { label: 'Focus', value: 'System Design & Applied Algorithms' },
+  { label: 'Education', value: 'B.Sc. Information Technology, 2025' },
+  { label: 'College', value: 'Thunchath Ezhuthachan College' },
+  { label: 'Location', value: 'Kochi, Kerala' },
+  { label: 'Timezone', value: 'IST' },
 ]
 
 const WORK_PRINCIPLES = [
@@ -81,29 +43,29 @@ export default function AboutPage() {
     <>
       <PageSeo
         title="About | Sachin Portfolio"
-        description="Learn about Sachin's experience, technical strengths, delivery principles, and SaaS-focused engineering approach."
+        description="Learn about Sachin's experience, technical strengths, delivery principles, and problem-driven engineering approach."
         path="/about"
       />
       <section className="px-6 pb-14 pt-20 md:px-12">
         <div className="mx-auto max-w-6xl rounded-xl border border-border bg-white p-8 md:p-12">
           <p className="text-sm uppercase tracking-[0.2em] text-accent">About</p>
-          <h1 className="mt-3 font-display text-4xl text-text-primary md:text-6xl">Freelancer Profile With Product-First Execution</h1>
+          <h1 className="mt-3 font-display text-4xl text-text-primary md:text-6xl">Full-Stack Software Engineer</h1>
           <p className="mt-5 max-w-3xl text-text-secondary">
-            I help founders and teams ship SaaS and web products by combining architecture discipline with practical, milestone-based delivery.
+            I build software from interface to infrastructure, with professional experience in end-to-end product engineering and independent projects in adaptive learning, distributed systems and compiler design.
           </p>
 
           <div className="mt-8 grid gap-4 md:grid-cols-3">
             <article className="rounded-lg border border-border bg-surface px-4 py-4">
               <p className="text-xs uppercase tracking-[0.1em] text-text-muted">Build Focus</p>
-              <p className="mt-2 text-sm font-medium text-text-primary">SaaS + Business Web Platforms</p>
+              <p className="mt-2 text-sm font-medium text-text-primary">Software Systems & Applications</p>
             </article>
             <article className="rounded-lg border border-border bg-surface px-4 py-4">
               <p className="text-xs uppercase tracking-[0.1em] text-text-muted">Stack Style</p>
-              <p className="mt-2 text-sm font-medium text-text-primary">MERN, Modular APIs, Secure Auth</p>
+              <p className="mt-2 text-sm font-medium text-text-primary">Full-Stack, APIs, Databases</p>
             </article>
             <article className="rounded-lg border border-border bg-surface px-4 py-4">
               <p className="text-xs uppercase tracking-[0.1em] text-text-muted">Work Mode</p>
-              <p className="mt-2 text-sm font-medium text-text-primary">Freelance and Long-Term Product Support</p>
+              <p className="mt-2 text-sm font-medium text-text-primary">End-to-End Engineering</p>
             </article>
           </div>
         </div>
@@ -114,7 +76,7 @@ export default function AboutPage() {
           <SectionHeading
             eyebrow="Profile"
             title="What You Can Expect"
-            description="Structured communication, fast iteration, and implementation decisions that map to product goals."
+            description="Problem-led implementation, maintainable architecture and careful validation."
           />
           <article className="interactive-panel rounded-xl border border-border bg-surface p-6 text-text-secondary md:p-8">
             <p className="leading-relaxed">

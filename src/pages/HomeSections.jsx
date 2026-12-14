@@ -1,55 +1,12 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-
-const HOME_SERVICES = [
-  {
-    title: 'SaaS MVP Development',
-    description: 'End-to-end MVP delivery with auth, subscription-ready flow, dashboard, and API integration.',
-  },
-  {
-    title: 'Web App Architecture',
-    description: 'Scalable frontend + backend structure with reusable components, modular APIs, and clean database models.',
-  },
-  {
-    title: 'Feature Development',
-    description: 'New feature implementation, existing codebase improvements, bug fixing, and optimization.',
-  },
-]
-
-const HOME_EXPERIENCE = [
-  {
-    title: 'Freelance SaaS & Web Application Developer',
-    company: 'Independent',
-    period: '2025 - Present',
-    points: [
-      'Delivering complete SaaS and web application builds from planning to deployment.',
-      'Handling frontend architecture, backend APIs, authentication, and database design.',
-      'Supporting clients with feature upgrades, bug fixing, and performance improvements.',
-    ],
-  },
-  {
-    title: 'Full Stack Developer',
-    company: 'Dromolys',
-    period: 'February 2026 - Present',
-    points: [
-      'Building and maintaining full-stack features across MERN modules.',
-      'Working on REST APIs, backend task flows, and production-ready debugging.',
-      'Contributing through GitHub workflow, pull requests, and iterative fixes.',
-    ],
-  },
-]
-
-const HOME_SKILLS = {
-  SaaSDevelopment: ['MERN Stack', 'React', 'Node.js', 'Express', 'MongoDB', 'REST API'],
-  Architecture: ['System Design', 'API Architecture', 'Database Design', 'Authentication Flow', 'Role-Based Access'],
-  Delivery: ['GitHub Workflow', 'Deployment Support', 'Debugging', 'Performance Optimization', 'Client Collaboration'],
-}
+import { experience as HOME_EXPERIENCE, skills as HOME_SKILLS, capabilities as HOME_SERVICES } from '../data/profile'
 
 const HOME_PROFILE_DETAILS = [
-  { label: 'Primary Expertise', value: 'SaaS Platforms & Web Applications' },
-  { label: 'Engagement Model', value: 'Hourly / Fixed Scope' },
-  { label: 'Availability', value: 'Open for New Projects' },
-  { label: 'Location', value: 'India' },
+  { label: 'Primary Expertise', value: 'Full-Stack Engineering' },
+  { label: 'Core Focus', value: 'System Design & Applied Algorithms' },
+  { label: 'Education', value: 'B.Sc. IT, 2025' },
+  { label: 'Location', value: 'Kochi, Kerala' },
 ]
 
 const HOME_BLOG_POSTS = [
@@ -62,8 +19,8 @@ const HOME_BLOG_POSTS = [
     excerpt: 'Component and state patterns that keep dashboards scalable as features grow.',
   },
   {
-    title: 'Freelance Delivery Workflow For Faster Client Cycles',
-    excerpt: 'A repeatable process for requirements, delivery milestones, and handover.',
+    title: 'Designing Reliable Background Workflows',
+    excerpt: 'Considerations for job retries, idempotency and recoverable execution.',
   },
 ]
 
@@ -85,9 +42,9 @@ export function HomeServicesSection() {
     <section className="bg-surface/40 px-6 py-24 md:px-12">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
-          eyebrow="Services"
-          title="What I Can Build For You"
-          description="Freelancer-focused services for SaaS products, business web apps, and production-ready feature delivery."
+          eyebrow="Capabilities"
+          title="Engineering Capabilities"
+          description="Application development, reliable systems and applied algorithms."
         />
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {HOME_SERVICES.map((service) => (
@@ -111,8 +68,8 @@ export function HomeAboutSection() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="Experience"
-            title="Freelance + Production Experience"
-            description="Hands-on delivery experience from internships to freelance SaaS and web app development."
+            title="Professional Experience"
+            description="End-to-end product engineering and practical full-stack development."
           />
           <div className="mt-12 grid gap-6">
             {HOME_EXPERIENCE.map((item) => (
@@ -140,13 +97,13 @@ export function HomeAboutSection() {
         <div className="mx-auto max-w-6xl">
           <SectionHeading
             eyebrow="About"
-            title="Freelancer Profile"
-            description="I focus on SaaS and custom web applications with practical structure, fast iteration, and clean implementation."
+            title="Software Engineering Profile"
+            description="I focus on solving underlying engineering problems with appropriate architecture and algorithms."
           />
           <div className="mt-8 grid gap-6 md:grid-cols-2">
             <article className="interactive-panel rounded-xl border border-border bg-white p-6 text-text-secondary md:p-8">
               <p className="leading-relaxed">
-                I help clients turn ideas into structured products by handling planning, implementation, and delivery with clear communication and maintainable code.
+                I build software from interface to infrastructure, with independent projects in machine learning, API infrastructure, distributed systems and language design.
               </p>
               <div className="mt-5 grid gap-3 sm:grid-cols-2">
                 {HOME_PROFILE_DETAILS.map((item) => (
@@ -215,18 +172,19 @@ export function HomeResumeSection() {
         <SectionHeading
           eyebrow="Resume"
           title="Professional Snapshot"
-          description="Experience summary for recruiters and clients evaluating role fit and technical depth."
+          description="Experience and project summary for software engineering opportunities."
         />
         <div className="mt-8 grid gap-4 text-text-secondary md:grid-cols-2">
-          <p><strong className="text-text-primary">Role Focus:</strong> Full Stack SaaS and Web Application Development</p>
-          <p><strong className="text-text-primary">Core Stack:</strong> React, Node.js, Express, MongoDB, REST APIs, Redis</p>
-          <p><strong className="text-text-primary">Work Model:</strong> Freelance and long-term collaboration</p>
-          <p><strong className="text-text-primary">Timezone:</strong> IST with overlap-friendly scheduling</p>
+          <p><strong className="text-text-primary">Role Focus:</strong> Full-Stack Software Engineering</p>
+          <p><strong className="text-text-primary">Core Stack:</strong> React, TypeScript, Python, FastAPI, PostgreSQL, Docker</p>
+          <p><strong className="text-text-primary">Work Model:</strong> Software engineering & collaboration</p>
+          <p><strong className="text-text-primary">Timezone:</strong> IST (Kochi, Kerala)</p>
         </div>
         <Link to="/resume" className="btn-primary mt-8">
           <i className="fa-solid fa-file-lines mr-2" aria-hidden="true" />
           View Detailed Resume Page
         </Link>
+        <a href="/Sachin_Ramasamy_Resume.pdf" download className="btn-secondary mt-8 ml-3">Download Resume</a>
       </div>
     </section>
   )
@@ -256,12 +214,12 @@ export function HomeContactSection() {
   }
 
   return (
-    <section className="px-6 py-24 md:px-12">
+    <section id="contact" className="px-6 py-24 md:px-12">
       <div className="mx-auto max-w-5xl rounded-xl border border-border bg-[#f0e7d7] p-8 md:p-12">
         <SectionHeading
           eyebrow="Contact"
           title="Let&apos;s Connect"
-          description="Available for SaaS builds, web application projects, and long-term product development support."
+          description="Connect about software engineering roles, technical projects and collaboration."
         />
         <p className="mt-2 text-sm text-text-secondary">Email: {CONTACT_EMAIL} | Phone: {CONTACT_PHONE}</p>
 
