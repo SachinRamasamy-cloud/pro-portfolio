@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { AnimatePresence, motion as Motion } from 'framer-motion'
 import loadflowImage from '../assets/loadflowImage.png'
 import { PROJECTS, FILTERS, filterProjects } from '../data/projects'
+import { nextOpenProject } from '../data/projectDisclosure'
 
 function ProjectLink({ href, label, icon }) {
   if (!href) return null
@@ -14,10 +15,16 @@ function ProjectLink({ href, label, icon }) {
   )
 }
 
-function ProjectCard({ project, isOpen, onToggle }) {
+function ProjectCard({ project, isOpen, onAction }) {
+  const detailsId = `project-details-${project.id}`
+  const isDesktopMouse = (event) => event.pointerType === 'mouse' && window.matchMedia('(min-width: 1024px) and (hover: hover)').matches
+  const onToggle = () => onAction('toggle')
+
   return (
     <Motion.article
       whileHover={{ y: -3 }}
+      onPointerEnter={(event) => { if (isDesktopMouse(event)) onAction('preview') }}
+      onPointerLeave={(event) => { if (isDesktopMouse(event)) onAction('leave') }}
       className="project-card group rounded-xl border border-border/70 bg-white p-5"
     >
       <div className="relative mb-4 h-44 overflow-hidden rounded-xl transition-all duration-500 group-hover:h-72">
@@ -32,10 +39,11 @@ function ProjectCard({ project, isOpen, onToggle }) {
           type="button"
           onClick={onToggle}
           aria-expanded={isOpen}
-          className="absolute right-3 top-3 hidden translate-y-1 items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-text-primary opacity-0 shadow-sm transition-all duration-300 hover:bg-white group-hover:translate-y-0 group-hover:opacity-100 lg:inline-flex"
+          aria-controls={detailsId}
+          className={`absolute right-3 top-3 hidden items-center gap-2 rounded-full bg-white/90 px-3 py-1.5 text-xs font-medium text-text-primary shadow-sm transition-all duration-300 hover:bg-white focus-visible:translate-y-0 focus-visible:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 lg:inline-flex ${isOpen ? 'translate-y-0 opacity-100' : 'translate-y-1 opacity-0'}`}
         >
-          <i className="fa-solid fa-circle-info" aria-hidden="true" />
-          View Details
+          <i className={`fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-circle-info'}`} aria-hidden="true" />
+          {isOpen ? 'Hide Details' : 'View Details'}
         </button>
         <div className="absolute bottom-3 left-3 flex items-center gap-2">
           <span className="rounded-full bg-white/90 px-3 py-1 text-xs text-text-primary">{project.category}</span>
@@ -58,35 +66,23 @@ function ProjectCard({ project, isOpen, onToggle }) {
       <button
         type="button"
         onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls={detailsId}
         className="mt-5 inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm text-text-secondary transition-all hover:border-accent hover:text-accent lg:hidden"
       >
         <i className={`fa-solid ${isOpen ? 'fa-chevron-up' : 'fa-chevron-down'}`} aria-hidden="true" />
         {isOpen ? 'Hide Details' : 'View Details'}
       </button>
 
-      <div className={`hidden overflow-hidden transition-all duration-300 lg:block ${isOpen ? 'mt-4 max-h-[700px] opacity-100' : 'max-h-0 opacity-0 group-hover:mt-4 group-hover:max-h-[700px] group-hover:opacity-100 group-focus-within:mt-4 group-focus-within:max-h-[700px] group-focus-within:opacity-100'}`}>
-        <div className="border-t border-border pt-4">
-          <p className="text-sm text-text-secondary"><strong className="text-text-primary">Problem:</strong> {project.details}</p>
-          <div className="mt-3 grid gap-2 text-sm text-text-secondary">
-            <p><strong className="text-text-primary">Engineering solution:</strong> {project.scope}</p>
-            <p><strong className="text-text-primary">Technical challenges:</strong> {project.engagement}</p>
-            <p><strong className="text-text-primary">Validation & status:</strong> {project.outcome}</p>
-          </div>
-          <div className="mt-4 flex gap-5">
-            <ProjectLink href={project.repo} label="Repository" icon="fa-brands fa-github" />
-            <ProjectLink href={project.live} label="Documentation" icon="fa-solid fa-arrow-up-right-from-square" />
-          </div>
-        </div>
-      </div>
-
-      <AnimatePresence initial={false}>
-        {isOpen && (
+      <div id={detailsId}>
+        <AnimatePresence initial={false}>
+          {isOpen && (
           <Motion.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden lg:hidden"
+            className="overflow-hidden"
           >
             <div className="mt-4 border-t border-border pt-4">
               <p className="text-sm text-text-secondary"><strong className="text-text-primary">Problem:</strong> {project.details}</p>
@@ -102,7 +98,8 @@ function ProjectCard({ project, isOpen, onToggle }) {
             </div>
           </Motion.div>
         )}
-      </AnimatePresence>
+        </AnimatePresence>
+      </div>
     </Motion.article>
   )
 }
@@ -139,7 +136,7 @@ export default function Projects() {
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
-              onClick={() => setMode('Featured')}
+              onClick={() => { setMode('Featured'); setOpenProjectId(null) }}
               className={`filter-chip ${mode === 'Featured' ? 'filter-chip-active' : ''}`}
             >
               <i className="fa-solid fa-star mr-2" aria-hidden="true" />
@@ -147,7 +144,7 @@ export default function Projects() {
             </button>
             <button
               type="button"
-              onClick={() => setMode('All')}
+              onClick={() => { setMode('All'); setOpenProjectId(null) }}
               className={`filter-chip ${mode === 'All' ? 'filter-chip-active' : ''}`}
             >
               <i className="fa-solid fa-folder-open mr-2" aria-hidden="true" />
@@ -162,7 +159,7 @@ export default function Projects() {
             <input
               type="text"
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => { setQuery(event.target.value); setOpenProjectId(null) }}
               placeholder="Search by project name, stack, or keyword"
               className="w-full rounded-xl border border-border bg-white py-3 pl-11 pr-4 outline-none transition-colors focus:border-accent"
             />
@@ -173,7 +170,7 @@ export default function Projects() {
               <button
                 key={item}
                 type="button"
-                onClick={() => setFilter(item)}
+                onClick={() => { setFilter(item); setOpenProjectId(null) }}
                 className={`filter-chip filter-chip-sm ${filter === item ? 'filter-chip-active' : ''}`}
               >
                 {item}
@@ -190,7 +187,7 @@ export default function Projects() {
               key={project.id}
               project={project}
               isOpen={openProjectId === project.id}
-              onToggle={() => setOpenProjectId((prev) => (prev === project.id ? null : project.id))}
+              onAction={(action) => setOpenProjectId((prev) => nextOpenProject(prev, project.id, action))}
             />
           ))}
         </div>
