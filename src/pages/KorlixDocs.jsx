@@ -1,61 +1,56 @@
 import { useEffect, useState } from 'react'
 import KorlixHero from '../components/korlix/KorlixHero'
 import KorlixSidebar from '../components/korlix/KorlixSidebar'
+import GuideMarkdown from '../components/korlix/GuideMarkdown'
+import ComponentPreview from '../components/korlix/ComponentPreview'
+import { ComponentTable, UtilityTable, ColorPalette, HtmlReference, ErrorCodeTable, CompilerPipeline } from '../components/korlix/ReferenceWidgets'
 import PageSeo from '../components/PageSeo'
-import { korlixDocs } from '../data/korlixDocs'
+import { korlixDocs, KORLIX_SOURCE } from '../data/korlixDocs'
 import '../styles/zoriqa-docs.css'
 
-function CodeExample({ code }) {
-  const [copied, setCopied] = useState(false)
-  async function copy() {
-    try { await navigator.clipboard.writeText(code); setCopied(true) }
-    catch { setCopied(false) }
-  }
-  return (
-    <div className="zq-code-block overflow-hidden rounded-xl border bg-[#110F0D] mt-5">
-      <div className="flex items-center justify-between border-b border-white/5 px-4 py-2.5">
-        <span className="font-mono text-xs text-text-muted">Example</span>
-        <button type="button" onClick={copy} className="text-xs text-text-muted">{copied ? 'Copied' : 'Copy'}</button>
-      </div>
-      <pre className="zq-code-scroll overflow-x-auto p-5 text-sm leading-relaxed text-[#eae4d8]"><code>{code}</code></pre>
-    </div>
-  )
-}
+const widgets={components:ComponentTable,utilities:UtilityTable,colors:ColorPalette,html:HtmlReference,diagnostics:ErrorCodeTable,pipeline:CompilerPipeline}
 
 export default function KorlixDocs() {
-  const [activeSectionId, setActiveSectionId] = useState('overview')
-  useEffect(() => {
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) if (entry.isIntersecting) setActiveSectionId(entry.target.id)
-    }, { rootMargin: '-20% 0px -60% 0px' })
-    korlixDocs.forEach(section => {
-      const element = document.getElementById(section.id)
-      if (element) observer.observe(element)
-    })
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <>
-      <PageSeo title="Korlix Documentation | Sachin Portfolio" description="Korlix frontend language, .klx syntax, compiler architecture and developer tools." path="/korlix" />
-      <div className="min-h-screen bg-bg text-text-primary flex flex-col">
-        <KorlixHero />
-        <div className="mx-auto flex w-full max-w-none flex-col lg:flex-row gap-8 px-6 py-10 md:px-10 lg:px-12">
-          <KorlixSidebar sections={korlixDocs} activeSectionId={activeSectionId} />
-          <div className="min-w-0 flex-1 space-y-8">
-            {korlixDocs.map(section => (
-              <section key={section.id} id={section.id} className="scroll-mt-28 rounded-xl border border-border bg-white p-6 md:p-8">
-                <p className="text-xs uppercase tracking-widest text-accent">{section.group}</p>
-                <h2 className="mt-2 font-display text-4xl text-text-primary">{section.title}</h2>
-                <p className="mt-4 leading-relaxed text-text-secondary">{section.description}</p>
-                {section.code && <CodeExample code={section.code} />}
-                {section.text && <p className="mt-4 text-sm leading-relaxed text-text-secondary">{section.text}</p>}
-              </section>
-            ))}
-            <a href="https://github.com/SachinRamasamy-cloud/korlix" target="_blank" rel="noreferrer" className="btn-primary">Full Repository Documentation</a>
-          </div>
+  const [activeSectionId,setActiveSectionId]=useState('overview')
+  useEffect(()=>{
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting)setActiveSectionId(entry.target.id)
+    },{rootMargin:'-20% 0px -60% 0px'})
+    korlixDocs.forEach(section=>{const el=document.getElementById(section.id);if(el)observer.observe(el)})
+    return ()=>observer.disconnect()
+  },[])
+  return <>
+    <PageSeo title="Korlix Documentation | Sachin Portfolio" description="Complete Korlix language guide, searchable component and utility references, compiler architecture and developer tools." path="/korlix"/>
+    <div className="min-h-screen bg-bg text-text-primary flex flex-col">
+      <KorlixHero/>
+      <div className="mx-auto flex w-full max-w-none flex-col lg:flex-row gap-8 px-6 py-10 md:px-10 lg:px-12">
+        <KorlixSidebar sections={korlixDocs} activeSectionId={activeSectionId}/>
+        <div className="min-w-0 flex-1 space-y-8">
+          <div className="rounded-lg border border-border bg-white p-4 text-sm text-text-secondary">Source-aligned guide · Korlix revision <code className="font-mono text-xs">47e4486</code>. Experimental and planned behavior is marked; component previews are illustrative, not compiled output.</div>
+          {korlixDocs.map(section=>{
+            const Widget=widgets[section.widget]
+            return <section key={section.id} id={section.id} className="scroll-mt-28 rounded-xl border border-border bg-white p-6 md:p-8">
+              <p className="text-xs uppercase tracking-widest text-accent">{section.group}</p>
+              <h2 className="mt-2 font-display text-4xl text-text-primary">{section.title}</h2>
+              <p className="mt-4 leading-relaxed text-text-secondary">{section.description}</p>
+              <GuideMarkdown body={section.body}/>
+              {Widget&&<Widget/>}
+              {section.preview&&<div className="mt-4"><ComponentPreview name={section.preview}/></div>}
+              <div className="mt-5 border-t border-border pt-3 text-xs text-text-muted"><a className="text-accent underline" href={KORLIX_SOURCE+section.source} target="_blank" rel="noreferrer">View source reference</a></div>
+            </section>
+          })}
+          <section className="rounded-xl border border-border bg-white p-6">
+            <h2 className="font-display text-3xl">Additional source documentation</h2>
+            <p className="mt-2 text-sm text-text-secondary">The repository retains longer historical manuals and roadmap documents. Some examples describe previous or planned behavior; check the V2 implementation status first.</p>
+            <div className="mt-4 flex flex-wrap gap-3">
+              <a href={KORLIX_SOURCE+'docs/00-index.md'} target="_blank" rel="noreferrer" className="btn-primary">Documentation index</a>
+              <a href={KORLIX_SOURCE+'docs/KORLIX_USER_MANUAL.md'} target="_blank" rel="noreferrer" className="btn-secondary">22-chapter manual</a>
+              <a href={KORLIX_SOURCE+'docs/18-implementation-status.md'} target="_blank" rel="noreferrer" className="btn-secondary">Implementation status</a>
+              <a href={KORLIX_SOURCE+'docs/KORLIX_FUTURE_ROADMAP.md'} target="_blank" rel="noreferrer" className="btn-secondary">Future roadmap</a>
+            </div>
+          </section>
         </div>
       </div>
-    </>
-  )
+    </div>
+  </>
 }
